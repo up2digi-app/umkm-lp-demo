@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UP2 Beauty Lab - Skincare lokal modern dengan formula premium untuk kulit cerah, sehat, dan glowing setiap hari.">
+    <title>UP2 Beauty Lab | Glow Natural, Percaya Diri Setiap Hari</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        nude: {
+                            50: '#FDF8F5',
+                            100: '#F8EBE6',
+                            200: '#F0D8CD',
+                            300: '#E4BDB0',
+                        },
+                        peach: {
+                            100: '#FFE5D9',
+                            400: '#FF9E80',
+                            500: '#F87D59',
+                        },
+                        blush: {
+                            50: '#FFF0F3',
+                            100: '#FFE4E8',
+                            300: '#FDA4AF', // Soft pink
+                            400: '#FB7185',
+                            500: '#F43F5E',
+                            600: '#E11D48',
+                        },
+                        rosegold: {
+                            500: '#C88691',
+                            600: '#B06B77',
+                        },
+                        lavender: {
+                            100: '#F3E8FF',
+                            300: '#D8B4FE',
+                            500: '#A855F7',
+                        },
+                        charcoal: {
+                            800: '#3F3F46',
+                            900: '#27272A',
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 10px 40px -10px rgba(253, 164, 175, 0.15)',
+                        'glow': '0 0 30px rgba(253, 164, 175, 0.3)',
+                        'card': '0 20px 40px -15px rgba(63, 63, 70, 0.08)',
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out infinite 3s',
+                        'pulse-wa': 'pulse-wa 2s infinite',
+                        'pulse-soft': 'pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        'pulse-wa': {
+                            '0%': { boxShadow: '0 0 0 0 rgba(37, 211, 102, 0.5)' },
+                            '70%': { boxShadow: '0 0 0 15px rgba(37, 211, 102, 0)' },
+                            '100%': { boxShadow: '0 0 0 0 rgba(37, 211, 102, 0)' },
+                        },
+                        'pulse-soft': {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: .7 },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base Styling */
+        body { background-color: #FDF8F5; color: #3F3F46; }
+
+        /* Glassmorphism Navbar */
+        .glass-nav {
+            background: rgba(253, 248, 245, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(253, 164, 175, 0.2);
+            transition: all 0.4s ease;
+        }
+        .glass-nav.scrolled {
+            background: rgba(253, 248, 245, 0.98);
+            box-shadow: 0 10px 30px -10px rgba(253, 164, 175, 0.15);
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+
+        /* Nav Link Underline */
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #FB7185;
+            transition: width 0.3s ease-in-out;
+            border-radius: 2px;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Glossy Card & Elements */
+        .glossy-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.7) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: var(--tw-shadow-card);
+        }
+        
+        .glossy-badge {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.5) 100%);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        /* Hover Lift & Glow */
+        .hover-lift { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease; }
+        .hover-lift:hover { transform: translateY(-8px); box-shadow: var(--tw-shadow-glow); }
+
+        /* Gradients */
+        .bg-beauty-gradient {
+            background: linear-gradient(135deg, #FDF8F5 0%, #FFE4E8 50%, #F3E8FF 100%);
+        }
+        .text-gradient-rosegold {
+            background: linear-gradient(135deg, #FB7185 0%, #C88691 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Before & After Slider */
+        .comparison-slider { position: relative; width: 100%; overflow: hidden; border-radius: 1.5rem; }
+        .comparison-slider img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .comparison-before { position: absolute; top: 0; left: 0; width: 50%; height: 100%; overflow: hidden; z-index: 2; border-right: 3px solid white; box-shadow: 2px 0 10px rgba(0,0,0,0.1); }
+        .comparison-range {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 3;
+            opacity: 0; cursor: pointer; margin: 0;
+        }
+        .slider-button {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 44px; height: 44px; background: rgba(255,255,255,0.9); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; z-index: 4;
+            box-shadow: 0 4px 15px rgba(253, 164, 175, 0.4); pointer-events: none;
+            color: #FB7185; font-size: 16px; border: 2px solid white;
+        }
+
+        /* Accordion */
+        .faq-content {
+            transition: max-height 0.4s ease, opacity 0.4s ease, padding 0.4s ease;
+            max-height: 0; opacity: 0; overflow: hidden;
+        }
+        .faq-content.open { max-height: 300px; opacity: 1; padding-bottom: 1.5rem; }
+        .faq-icon { transition: transform 0.4s ease; }
+        .faq-icon.open { transform: rotate(180deg); }
+
+        /* Filter Transitions */
+        .product-item { transition: opacity 0.4s ease, transform 0.4s ease; }
+
+        /* Play Button Pulse */
+        .play-btn-pulse {
+            box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+            animation: pulse-play 2s infinite;
+        }
+        @keyframes pulse-play {
+            70% { box-shadow: 0 0 0 20px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+    </style>
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body class="font-sans antialiased overflow-x-hidden selection:bg-blush-300 selection:text-white">
+
+    <!-- ================= 1. STICKY NAVBAR ================= -->
+    <nav id="navbar" class="fixed w-full z-[100] glass-nav py-4 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <!-- Brand Logo -->
+                <a href="#" class="flex-shrink-0 flex items-center gap-2 group">
+                    <div class="w-10 h-10 bg-gradient-to-tr from-blush-400 to-peach-400 text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-glow overflow-hidden">
+                        <img src="https://ui-avatars.com/api/?name=UP&background=FDA4AF&color=fff" alt="Logo" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-extrabold text-xl tracking-tight text-charcoal-900 leading-none">UP2 Beauty</span>
+                        <span class="text-[9px] font-bold text-blush-500 uppercase tracking-[0.25em] mt-0.5">Lab</span>
+                    </div>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#produk" class="nav-link text-sm font-semibold text-charcoal-800 hover:text-blush-500 transition-colors">Produk</a>
+                    <a href="#benefit" class="nav-link text-sm font-semibold text-charcoal-800 hover:text-blush-500 transition-colors">Benefit</a>
+                    <a href="#testimoni" class="nav-link text-sm font-semibold text-charcoal-800 hover:text-blush-500 transition-colors">Testimoni</a>
+                    <a href="#promo" class="nav-link text-sm font-semibold text-charcoal-800 hover:text-blush-500 transition-colors flex items-center gap-1">Promo <span class="bg-blush-500 text-white text-[8px] px-1.5 py-0.5 rounded-full animate-pulse">HOT</span></a>
+                    <a href="#faq" class="nav-link text-sm font-semibold text-charcoal-800 hover:text-blush-500 transition-colors">FAQ</a>
+                </div>
+
+                <!-- Desktop CTA -->
+                <div class="hidden lg:block pl-6 border-l border-blush-100">
+                    <a href="#produk" class="inline-flex items-center justify-center px-7 py-2.5 bg-charcoal-900 hover:bg-blush-500 text-white text-sm font-bold rounded-full transition-colors duration-300 shadow-md transform hover:-translate-y-0.5">
+                        Beli Sekarang
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="lg:hidden flex items-center gap-4">
+                    <a href="#produk" class="text-xs font-bold bg-blush-500 text-white px-4 py-2 rounded-full shadow-sm">Beli</a>
+                    <button id="mobile-menu-btn" class="text-charcoal-900 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-xl border-t border-blush-50 absolute w-full shadow-2xl pb-6 top-full left-0">
+            <div class="px-4 pt-4 space-y-1">
+                <a href="#produk" class="block px-4 py-3 text-sm font-bold text-charcoal-800 hover:bg-blush-50 rounded-xl">Koleksi Produk</a>
+                <a href="#benefit" class="block px-4 py-3 text-sm font-bold text-charcoal-800 hover:bg-blush-50 rounded-xl">Keunggulan Formulasi</a>
+                <a href="#testimoni" class="block px-4 py-3 text-sm font-bold text-charcoal-800 hover:bg-blush-50 rounded-xl">Review TikTok</a>
+                <a href="#promo" class="block px-4 py-3 text-sm font-bold text-blush-500 hover:bg-blush-50 rounded-xl">Klaim Promo Bundle</a>
+                <a href="#faq" class="block px-4 py-3 text-sm font-bold text-charcoal-800 hover:bg-blush-50 rounded-xl">FAQ / Tanya Jawab</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ================= 2. HERO SECTION (Mobile Optimized) ================= -->
+        <section class="relative pt-28 pb-16 md:pt-40 md:pb-32 overflow-hidden bg-beauty-gradient border-b border-blush-100">
+            <!-- Aesthetic Blur Blobs -->
+            <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+                <div class="absolute -top-20 -right-20 w-[40rem] h-[40rem] bg-blush-200/50 rounded-full blur-[100px]"></div>
+                <div class="absolute top-40 -left-20 w-[30rem] h-[30rem] bg-peach-100/60 rounded-full blur-[100px]"></div>
+                <div class="absolute bottom-0 right-20 w-[25rem] h-[25rem] bg-lavender-100/50 rounded-full blur-[80px]"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="lg:grid lg:grid-cols-12 lg:gap-12 items-center flex flex-col-reverse lg:flex-row">
+                    
+                    <!-- Left: Content -->
+                    <div class="text-center md:max-w-2xl md:mx-auto lg:col-span-6 lg:text-left mt-8 lg:mt-0">
+                        <p class="text-[10px] md:text-xs text-blush-500 font-bold uppercase tracking-[0.2em] mb-4">
+                            Demo Template Landing Page UMKM [Beauty] - UP2WebKit
+                        </p>
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glossy-badge text-charcoal-900 font-bold text-xs mb-4 md:mb-6 uppercase tracking-widest shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-blush-500 animate-pulse"></span> #RacunTikTok Skincare 2026
+                        </div>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-charcoal-900 tracking-tight leading-[1.1] mb-4 md:mb-6">
+                            Glow Natural, <br>
+                            <span class="text-gradient-rosegold">Percaya Diri Setiap Hari ✨</span>
+                        </h1>
+                        <p class="text-sm md:text-base text-charcoal-800/70 sm:text-lg lg:text-lg leading-relaxed font-medium mb-8 max-w-lg mx-auto lg:mx-0">
+                            Skincare lokal modern dengan formula premium untuk membantu kulit tampak lebih cerah, sehat, dan *glowing* tanpa *harsh chemical*.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center lg:justify-start mb-8 md:mb-12">
+                            <a href="#produk" class="px-8 py-3.5 md:py-4 text-sm font-bold rounded-full text-white bg-blush-500 hover:bg-blush-600 transition-colors shadow-glow text-center hover:-translate-y-1 transform duration-300">
+                                Beli Sekarang
+                            </a>
+                            <a href="#testimoni" class="px-8 py-3.5 md:py-4 text-sm font-bold rounded-full text-charcoal-900 bg-white/60 hover:bg-white backdrop-blur border border-white/50 transition-all text-center flex items-center justify-center">
+                                <i class="fas fa-star text-peach-500 mr-2"></i> Lihat Testimoni
+                            </a>
+                        </div>
+
+                        <!-- Trust Metrics (Compact on Mobile) -->
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-4 md:gap-8 items-center pt-6 md:pt-8 border-t border-blush-200/50">
+                            <div class="flex items-center gap-2 md:gap-3">
+                                <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-blush-500 text-sm md:text-lg"><i class="fas fa-heart"></i></div>
+                                <div class="text-left">
+                                    <p class="text-xs md:text-sm font-extrabold text-charcoal-900 leading-tight">10.000+</p>
+                                    <p class="text-[8px] md:text-[9px] font-bold text-charcoal-800/50 uppercase tracking-widest">Happy Customer</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 md:gap-3">
+                                <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-lavender-500 text-sm md:text-lg"><i class="fas fa-shield-alt"></i></div>
+                                <div class="text-left">
+                                    <p class="text-xs md:text-sm font-extrabold text-charcoal-900 leading-tight">BPOM</p>
+                                    <p class="text-[8px] md:text-[9px] font-bold text-charcoal-800/50 uppercase tracking-widest">Approved & Safe</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Visual -->
+                    <div class="lg:col-span-6 relative w-[85%] sm:w-2/3 lg:w-full mx-auto">
+                        <!-- Main Floating Product Image -->
+                        <div class="relative z-20 animate-float">
+                            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80" alt="UP2 Beauty Lab Serum" class="rounded-[2.5rem] md:rounded-[3rem] shadow-2xl object-cover aspect-square md:aspect-[4/5] w-full border-4 border-white/50">
+                        </div>
+                        
+                        <!-- Floating Glass Card 1 -->
+                        <div class="absolute top-1/4 -left-6 md:-left-12 z-30 glossy-card p-2 md:p-4 rounded-xl md:rounded-2xl flex items-center gap-2 md:gap-3 animate-float-delayed border border-white/60">
+                            <div class="flex -space-x-2">
+                                <img class="w-6 h-6 md:w-8 md:h-8 rounded-full border-2 border-white" src="https://ui-avatars.com/api/?name=A&background=fce7f3&color=db2777" alt="User">
+                                <img class="w-6 h-6 md:w-8 md:h-8 rounded-full border-2 border-white" src="https://ui-avatars.com/api/?name=B&background=ffedd5&color=ea580c" alt="User">
+                                <div class="w-6 h-6 md:w-8 md:h-8 rounded-full border-2 border-white bg-blush-50 text-blush-500 text-[8px] md:text-xs font-bold flex items-center justify-center">+5k</div>
+                            </div>
+                            <div class="pr-2 hidden sm:block">
+                                <p class="text-[8px] md:text-[10px] text-charcoal-800 font-bold uppercase tracking-wider mb-0.5">Rating Shopee</p>
+                                <div class="flex text-peach-500 text-[10px] md:text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Glass Card 2 -->
+                        <div class="absolute bottom-1/4 -right-4 md:-right-8 z-30 glossy-card p-3 md:p-4 rounded-xl md:rounded-2xl flex flex-col items-center shadow-lg animate-float">
+                            <div class="text-blush-500 text-xl md:text-2xl mb-1"><i class="fab fa-tiktok"></i></div>
+                            <p class="text-[8px] md:text-[10px] text-charcoal-900 font-extrabold uppercase tracking-widest">Viral 2026</p>
+                            <p class="text-[10px] md:text-xs text-charcoal-800/60 font-medium hidden sm:block">Sold Out 3x</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW 2.5: AS SEEN ON -->
+        <section class="py-8 bg-white border-b border-nude-100 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 text-center">
+                <p class="text-[10px] text-charcoal-800/40 font-bold uppercase tracking-[0.2em]">As Seen On</p>
+            </div>
+            <div class="w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">
+                <ul class="flex items-center justify-center md:justify-start w-max [&_li]:mx-8 [&_img]:max-w-none animate-marquee text-charcoal-800/40 text-xl md:text-2xl font-bold">
+                    <li class="flex items-center gap-2"><i class="fab fa-tiktok"></i> TikTok Viral</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-shopping-bag"></i> Shopee Favorite</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-female"></i> Female Daily</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-star"></i> Beauty Influencer Choice</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-award"></i> Local Beauty Awards</li>
+                    <!-- Duplicate for infinite scroll -->
+                    <li class="flex items-center gap-2"><i class="fab fa-tiktok"></i> TikTok Viral</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-shopping-bag"></i> Shopee Favorite</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-female"></i> Female Daily</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-star"></i> Beauty Influencer Choice</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-award"></i> Local Beauty Awards</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================= 3. BEST SELLER PRODUCT ================= -->
+        <section id="produk" class="py-24 bg-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- NEW: Skin Concern Filter -->
+                <div class="text-center mb-12">
+                    <span class="text-blush-500 font-bold tracking-[0.2em] text-xs uppercase mb-4 block">Koleksi Terfavorit</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal-900 tracking-tight mb-6">Cari Produk Sesuai Masalah Kulitmu</h2>
+                    
+                    <div class="flex flex-wrap justify-center gap-2 md:gap-3">
+                        <button onclick="filterProduct('all', this)" class="product-filter-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-charcoal-900 text-white shadow-md">All Product</button>
+                        <button onclick="filterProduct('brightening', this)" class="product-filter-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-nude-100 text-charcoal-800 hover:bg-nude-200">Brightening</button>
+                        <button onclick="filterProduct('acne', this)" class="product-filter-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-nude-100 text-charcoal-800 hover:bg-nude-200">Acne Care</button>
+                        <button onclick="filterProduct('hydrating', this)" class="product-filter-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-nude-100 text-charcoal-800 hover:bg-nude-200">Hydrating</button>
+                        <button onclick="filterProduct('sensitive', this)" class="product-filter-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-nude-100 text-charcoal-800 hover:bg-nude-200">Sensitive Skin</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="product-grid">
+                    <!-- Product 1 -->
+                    <div class="product-item glossy-card rounded-[2rem] p-5 hover-lift group border border-nude-200 relative" data-category="brightening">
+                        <!-- Favorite Icon -->
+                        <button class="absolute top-8 right-8 z-10 w-8 h-8 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-charcoal-800/40 hover:text-blush-500 transition-colors shadow-sm focus:outline-none favorite-btn">
+                            <i class="fas fa-heart text-sm transition-transform duration-300"></i>
+                        </button>
+
+                        <div class="relative rounded-2xl overflow-hidden aspect-square mb-5 bg-nude-50">
+                            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80" alt="Serum" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-3 left-3 bg-blush-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">#1 Best Seller</div>
+                        </div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg text-charcoal-900">Radiant Glow Serum</h3>
+                            <div class="flex items-center text-peach-500 text-xs bg-peach-50 px-2 py-1 rounded-md"><i class="fas fa-star mr-1"></i>4.9</div>
+                        </div>
+                        <p class="text-xs text-charcoal-800/60 font-medium mb-4 line-clamp-2">Mengandung 10% Niacinamide untuk menyamarkan noda hitam dan mencerahkan kulit kusam.</p>
+                        <div class="flex items-center justify-between mt-auto">
+                            <span class="font-extrabold text-lg text-charcoal-900">Rp 129.000</span>
+                            <button class="w-10 h-10 rounded-full bg-charcoal-900 text-white flex items-center justify-center group-hover:bg-blush-500 transition-colors shadow-md">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-item glossy-card rounded-[2rem] p-5 hover-lift group border border-nude-200 relative" data-category="sensitive">
+                        <!-- Favorite Icon -->
+                        <button class="absolute top-8 right-8 z-10 w-8 h-8 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-charcoal-800/40 hover:text-blush-500 transition-colors shadow-sm focus:outline-none favorite-btn">
+                            <i class="fas fa-heart text-sm transition-transform duration-300"></i>
+                        </button>
+
+                        <div class="relative rounded-2xl overflow-hidden aspect-square mb-5 bg-nude-50">
+                            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80" alt="Facial Wash" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg text-charcoal-900">Gentle Facial Wash</h3>
+                            <div class="flex items-center text-peach-500 text-xs bg-peach-50 px-2 py-1 rounded-md"><i class="fas fa-star mr-1"></i>4.8</div>
+                        </div>
+                        <p class="text-xs text-charcoal-800/60 font-medium mb-4 line-clamp-2">Pembersih wajah pH balance yang membersihkan tanpa membuat kulit terasa ketarik.</p>
+                        <div class="flex items-center justify-between mt-auto">
+                            <span class="font-extrabold text-lg text-charcoal-900">Rp 89.000</span>
+                            <button class="w-10 h-10 rounded-full bg-charcoal-900 text-white flex items-center justify-center group-hover:bg-blush-500 transition-colors shadow-md">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="product-item glossy-card rounded-[2rem] p-5 hover-lift group border border-nude-200 relative" data-category="acne hydrating">
+                        <!-- Favorite Icon -->
+                        <button class="absolute top-8 right-8 z-10 w-8 h-8 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-charcoal-800/40 hover:text-blush-500 transition-colors shadow-sm focus:outline-none favorite-btn">
+                            <i class="fas fa-heart text-sm transition-transform duration-300"></i>
+                        </button>
+
+                        <div class="relative rounded-2xl overflow-hidden aspect-square mb-5 bg-nude-50">
+                            <img src="https://lh3.googleusercontent.com/d/1vvjlkTK2jhuDMdEX7O1n4B8nAOEwhoRI" alt="Moisturizer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-3 left-3 bg-lavender-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Acne Safe</div>
+                        </div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg text-charcoal-900">Barrier Moisture Gel</h3>
+                            <div class="flex items-center text-peach-500 text-xs bg-peach-50 px-2 py-1 rounded-md"><i class="fas fa-star mr-1"></i>4.9</div>
+                        </div>
+                        <p class="text-xs text-charcoal-800/60 font-medium mb-4 line-clamp-2">Mengunci kelembapan hingga 24 jam dan memperbaiki *skin barrier* yang rusak.</p>
+                        <div class="flex items-center justify-between mt-auto">
+                            <span class="font-extrabold text-lg text-charcoal-900">Rp 149.000</span>
+                            <button class="w-10 h-10 rounded-full bg-charcoal-900 text-white flex items-center justify-center group-hover:bg-blush-500 transition-colors shadow-md">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="product-item glossy-card rounded-[2rem] p-5 hover-lift group border border-nude-200 relative" data-category="brightening hydrating">
+                        <!-- Favorite Icon -->
+                        <button class="absolute top-8 right-8 z-10 w-8 h-8 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-charcoal-800/40 hover:text-blush-500 transition-colors shadow-sm focus:outline-none favorite-btn">
+                            <i class="fas fa-heart text-sm transition-transform duration-300"></i>
+                        </button>
+
+                        <div class="relative rounded-2xl overflow-hidden aspect-square mb-5 bg-nude-50">
+                            <img src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?auto=format&fit=crop&w=600&q=80" alt="Body Lotion" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-3 left-3 bg-rosegold-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">New Arrival</div>
+                        </div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg text-charcoal-900">Bright Body Serum</h3>
+                            <div class="flex items-center text-peach-500 text-xs bg-peach-50 px-2 py-1 rounded-md"><i class="fas fa-star mr-1"></i>4.7</div>
+                        </div>
+                        <p class="text-xs text-charcoal-800/60 font-medium mb-4 line-clamp-2">Lotion serum tubuh dengan wangi mewah yang cepat meresap dan meratakan warna kulit.</p>
+                        <div class="flex items-center justify-between mt-auto">
+                            <span class="font-extrabold text-lg text-charcoal-900">Rp 115.000</span>
+                            <button class="w-10 h-10 rounded-full bg-charcoal-900 text-white flex items-center justify-center group-hover:bg-blush-500 transition-colors shadow-md">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 4. PRODUCT BENEFIT ================= -->
+        <section id="benefit" class="py-24 bg-nude-50 relative overflow-hidden border-t border-nude-100">
+            <div class="absolute right-0 top-1/2 -translate-y-1/2 w-96 h-96 bg-white rounded-full blur-[100px] pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-blush-500 font-bold tracking-[0.2em] text-xs uppercase mb-4 block">Nilai Plus UP2 Beauty</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal-900 tracking-tight">Kenapa Banyak yang Suka UP2 Beauty Lab?</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-3xl p-8 border border-nude-100 hover:border-blush-200 transition-all hover:shadow-[0_10px_30px_rgba(253,164,175,0.1)] group">
+                        <div class="w-14 h-14 bg-blush-50 text-blush-500 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-blush-500 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal-900 mb-2">Brightening Formula</h3>
+                        <p class="text-sm text-charcoal-800/60 font-medium leading-relaxed">Fokus mencerahkan kulit secara natural tanpa membuat kulit tipis atau kemerahan.</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-8 border border-nude-100 hover:border-lavender-200 transition-all hover:shadow-[0_10px_30px_rgba(168,85,247,0.1)] group">
+                        <div class="w-14 h-14 bg-lavender-100 text-lavender-500 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-lavender-500 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal-900 mb-2">Deeply Hydrating</h3>
+                        <p class="text-sm text-charcoal-800/60 font-medium leading-relaxed">Kelembapan ekstra yang menembus lapisan dalam, membuat kulit kenyal dan *plumpy*.</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-8 border border-nude-100 hover:border-peach-200 transition-all hover:shadow-[0_10px_30px_rgba(248,125,89,0.1)] group">
+                        <div class="w-14 h-14 bg-peach-100 text-peach-500 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-peach-500 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-shield-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal-900 mb-2">BPOM Certified</h3>
+                        <p class="text-sm text-charcoal-800/60 font-medium leading-relaxed">Lulus uji BPOM dan diformulasikan aman untuk pemakaian jangka panjang.</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-8 border border-nude-100 hover:border-rosegold-500/30 transition-all hover:shadow-[0_10px_30px_rgba(200,134,145,0.1)] group">
+                        <div class="w-14 h-14 bg-rosegold-500/10 text-rosegold-600 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-rosegold-500 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal-900 mb-2">Aman Semua Jenis Kulit</h3>
+                        <p class="text-sm text-charcoal-800/60 font-medium leading-relaxed">Hypoallergenic, diformulasikan *gentle* sehingga aman untuk kulit sensitif dan berjerawat.</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-8 border border-nude-100 hover:border-charcoal-800/20 transition-all hover:shadow-card group">
+                        <div class="w-14 h-14 bg-charcoal-800/5 text-charcoal-800 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-charcoal-800 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal-900 mb-2">No Harsh Chemical</h3>
+                        <p class="text-sm text-charcoal-800/60 font-medium leading-relaxed">Bebas dari merkuri, hydroquinone, SLS, dan bahan kimia keras lainnya. 100% aman.</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-8 border border-nude-100 hover:border-blush-200 transition-all hover:shadow-[0_10px_30px_rgba(253,164,175,0.1)] group">
+                        <div class="w-14 h-14 bg-blush-50 text-blush-500 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-blush-500 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-charcoal-900 mb-2">Fast Absorption</h3>
+                        <p class="text-sm text-charcoal-800/60 font-medium leading-relaxed">Tekstur ringan, tidak lengket, dan langsung meresap dalam hitungan detik setelah diaplikasikan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 5. INGREDIENTS HIGHLIGHT ================= -->
+        <section class="py-24 bg-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row justify-between items-center gap-12">
+                    
+                    <div class="lg:w-5/12 text-center lg:text-left">
+                        <span class="text-blush-500 font-bold tracking-[0.2em] text-xs uppercase mb-4 block">Key Ingredients</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal-900 tracking-tight mb-6">Diformulasikan Secara *Scientific* untuk Hasil Nyata</h2>
+                        <p class="text-charcoal-800/70 text-base font-medium leading-relaxed mb-8">
+                            Setiap tetes produk UP2 Beauty Lab menggunakan bahan aktif berkualitas tinggi yang telah terbukti secara klinis aman dan efektif meregenerasi sel kulit Anda.
+                        </p>
+                        
+                        <div class="hidden lg:block">
+                            <img src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?auto=format&fit=crop&w=600&q=80" alt="Texture" class="rounded-3xl shadow-lg w-full h-48 object-cover">
+                        </div>
+                    </div>
+
+                    <div class="lg:w-7/12 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Ing 1 -->
+                        <div class="p-6 rounded-2xl bg-nude-50 border border-nude-200 flex items-start gap-4 hover-lift">
+                            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-blush-500 text-xl shadow-sm shrink-0 font-bold font-serif">N</div>
+                            <div>
+                                <h4 class="font-bold text-charcoal-900 mb-1">10% Niacinamide</h4>
+                                <p class="text-xs text-charcoal-800/60 font-medium">Bahan ajaib untuk mencerahkan, meratakan warna kulit, dan memudarkan noda bekas jerawat (PIH).</p>
+                            </div>
+                        </div>
+                        <!-- Ing 2 -->
+                        <div class="p-6 rounded-2xl bg-nude-50 border border-nude-200 flex items-start gap-4 hover-lift">
+                            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-lavender-500 text-xl shadow-sm shrink-0 font-bold font-serif">H</div>
+                            <div>
+                                <h4 class="font-bold text-charcoal-900 mb-1">Hyaluronic Acid</h4>
+                                <p class="text-xs text-charcoal-800/60 font-medium">Molekul yang mengikat kelembapan air hingga 1000x lipat, membuat kulit terasa kenyal dan tidak kering.</p>
+                            </div>
+                        </div>
+                        <!-- Ing 3 -->
+                        <div class="p-6 rounded-2xl bg-nude-50 border border-nude-200 flex items-start gap-4 hover-lift">
+                            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-emerald-500 text-xl shadow-sm shrink-0 font-bold font-serif">C</div>
+                            <div>
+                                <h4 class="font-bold text-charcoal-900 mb-1">Centella Asiatica</h4>
+                                <p class="text-xs text-charcoal-800/60 font-medium">Ekstrak alami *Cica* yang ampuh menenangkan kulit kemerahan, sensitif, dan memperbaiki *skin barrier*.</p>
+                            </div>
+                        </div>
+                        <!-- Ing 4 -->
+                        <div class="p-6 rounded-2xl bg-nude-50 border border-nude-200 flex items-start gap-4 hover-lift">
+                            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-peach-500 text-xl shadow-sm shrink-0 font-bold font-serif">V</div>
+                            <div>
+                                <h4 class="font-bold text-charcoal-900 mb-1">Vitamin C</h4>
+                                <p class="text-xs text-charcoal-800/60 font-medium">Antioksidan kuat yang melindungi kulit dari radikal bebas dan menstimulasi produksi kolagen alami.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW 5.5: HOW TO USE / SKINCARE ROUTINE -->
+        <section class="py-24 bg-blush-50 border-t border-nude-100 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16">
+                    <span class="text-blush-500 font-bold tracking-[0.2em] text-xs uppercase mb-4 block">Beauty Guide</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal-900 tracking-tight">Simple Skincare Routine</h2>
+                    <p class="text-charcoal-800/60 mt-4 font-medium">Langkah mudah untuk mendapatkan kulit sehat dan *glowing* secara optimal.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Morning Routine -->
+                    <div class="bg-white rounded-3xl p-8 shadow-sm border border-white/50 relative">
+                        <div class="absolute -top-6 -right-6 text-peach-100 text-8xl opacity-50 pointer-events-none"><i class="fas fa-sun"></i></div>
+                        <h3 class="text-2xl font-bold text-charcoal-900 mb-6 flex items-center gap-2"><i class="fas fa-sun text-peach-400"></i> Morning Routine</h3>
+                        
+                        <div class="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-blush-200 before:to-transparent">
+                            <div class="relative flex items-center md:justify-normal group">
+                                <div class="w-10 h-10 rounded-full bg-nude-100 border-2 border-white flex items-center justify-center text-charcoal-800 font-bold z-10 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-12 group-hover:shadow-glow">1</div>
+                                <div class="ml-4 p-4 bg-nude-50 rounded-xl w-full border border-nude-100 flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-white rounded-lg p-2 shadow-sm shrink-0"><img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=150&q=80" alt="icon" class="w-full h-full object-cover rounded"></div>
+                                    <div><h4 class="font-bold text-charcoal-900 text-sm">Facial Wash</h4><p class="text-[10px] text-charcoal-800/60">Bersihkan sisa kotoran semalaman.</p></div>
+                                </div>
+                            </div>
+                            <div class="relative flex items-center md:justify-normal group">
+                                <div class="w-10 h-10 rounded-full bg-blush-100 border-2 border-white flex items-center justify-center text-blush-500 font-bold z-10 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-12 group-hover:shadow-glow">2</div>
+                                <div class="ml-4 p-4 bg-nude-50 rounded-xl w-full border border-nude-100 flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-white rounded-lg p-2 shadow-sm shrink-0"><img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=150&q=80" alt="icon" class="w-full h-full object-cover rounded"></div>
+                                    <div><h4 class="font-bold text-charcoal-900 text-sm">Glow Serum</h4><p class="text-[10px] text-charcoal-800/60">Beri nutrisi dan antioksidan untuk kulit.</p></div>
+                                </div>
+                            </div>
+                            <div class="relative flex items-center md:justify-normal group">
+                                <div class="w-10 h-10 rounded-full bg-nude-100 border-2 border-white flex items-center justify-center text-charcoal-800 font-bold z-10 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-12 group-hover:shadow-glow">3</div>
+                                <div class="ml-4 p-4 bg-nude-50 rounded-xl w-full border border-nude-100 flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-white rounded-lg p-2 shadow-sm shrink-0"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=150&q=80" alt="icon" class="w-full h-full object-cover rounded"></div>
+                                    <div><h4 class="font-bold text-charcoal-900 text-sm">Moisturizer</h4><p class="text-[10px] text-charcoal-800/60">Kunci hidrasi agar kulit tetap *plumpy*.</p></div>
+                                </div>
+                            </div>
+                            <div class="relative flex items-center md:justify-normal group">
+                                <div class="w-10 h-10 rounded-full bg-peach-100 border-2 border-white flex items-center justify-center text-peach-500 font-bold z-10 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-12 group-hover:shadow-glow">4</div>
+                                <div class="ml-4 p-4 bg-peach-50 rounded-xl w-full border border-peach-100 flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-white rounded-lg p-2 shadow-sm shrink-0 flex items-center justify-center text-peach-400"><i class="fas fa-sun"></i></div>
+                                    <div><h4 class="font-bold text-charcoal-900 text-sm">Sunscreen</h4><p class="text-[10px] text-charcoal-800/60">Wajib! Lindungi kulit dari sinar UV.</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Night Routine -->
+                    <div class="bg-charcoal-900 rounded-3xl p-8 shadow-sm border border-charcoal-800 relative">
+                        <div class="absolute -top-6 -right-6 text-charcoal-800 text-8xl opacity-50 pointer-events-none"><i class="fas fa-moon"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><i class="fas fa-moon text-lavender-300"></i> Night Routine</h3>
+                        
+                        <div class="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-lavender-500/50 before:to-transparent">
+                            <div class="relative flex items-center md:justify-normal group">
+                                <div class="w-10 h-10 rounded-full bg-charcoal-800 border-2 border-charcoal-900 flex items-center justify-center text-white font-bold z-10 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-12 group-hover:shadow-glow">1</div>
+                                <div class="ml-4 p-4 bg-charcoal-800 rounded-xl w-full border border-charcoal-700 flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-charcoal-900 rounded-lg p-2 shadow-sm shrink-0"><img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=150&q=80" alt="icon" class="w-full h-full object-cover rounded opacity-80"></div>
+                                    <div><h4 class="font-bold text-white text-sm">Double Cleansing</h4><p class="text-[10px] text-charcoal-300">Bersihkan makeup & debu polusi.</p></div>
+                                </div>
+                            </div>
+                            <div class="relative flex items-center md:justify-normal group">
+                                <div class="w-10 h-10 rounded-full bg-lavender-500 border-2 border-charcoal-900 flex items-center justify-center text-white font-bold z-10 shadow-lg shadow-lavender-500/30 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-12 group-hover:shadow-glow">2</div>
+                                <div class="ml-4 p-4 bg-charcoal-800 rounded-xl w-full border border-charcoal-700 flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-charcoal-900 rounded-lg p-2 shadow-sm shrink-0"><img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=150&q=80" alt="icon" class="w-full h-full object-cover rounded opacity-80"></div>
+                                    <div><h4 class="font-bold text-white text-sm">Glow Serum</h4><p class="text-[10px] text-charcoal-300">Regenerasi sel kulit saat tidur.</p></div>
+                                </div>
+                            </div>
+                            <div class="relative flex items-center md:justify-normal group">
+                                <div class="w-10 h-10 rounded-full bg-charcoal-800 border-2 border-charcoal-900 flex items-center justify-center text-white font-bold z-10 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-12 group-hover:shadow-glow">3</div>
+                                <div class="ml-4 p-4 bg-charcoal-800 rounded-xl w-full border border-charcoal-700 flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-charcoal-900 rounded-lg p-2 shadow-sm shrink-0"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=150&q=80" alt="icon" class="w-full h-full object-cover rounded opacity-80"></div>
+                                    <div><h4 class="font-bold text-white text-sm">Moisturizer</h4><p class="text-[10px] text-charcoal-300">Perbaiki skin barrier semalaman.</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6. BEFORE AFTER RESULT ================= -->
+        <section class="py-24 bg-white relative overflow-hidden">
+            <!-- Blur decor -->
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-96 bg-blush-50 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16">
+                    <span class="text-blush-500 font-bold tracking-[0.2em] text-xs uppercase mb-4 block">Real Results</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal-900 tracking-tight">Bukti Nyata Penggunaan Rutin</h2>
+                    <p class="text-charcoal-800/60 mt-4 font-medium">Geser slider untuk melihat transformasi nyata dari pengguna setia kami.</p>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-8 items-center justify-center">
+                    
+                    <!-- Slider Container -->
+                    <div class="w-full lg:w-3/5 relative">
+                        <div class="comparison-slider aspect-square sm:aspect-[4/3] shadow-2xl bg-white border-[6px] border-white rounded-[2rem] overflow-hidden">
+                            <!-- Image After (Base) -->
+                            <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=800&q=80" alt="After Skincare" class="w-full h-full object-cover">
+                            
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-blush-500 text-[10px] font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm z-10 flex items-center">
+                                <i class="fas fa-sparkles mr-1"></i> Glow After
+                            </div>
+                            
+                            <!-- Image Before (Overlay) -->
+                            <div class="comparison-before" id="before-img">
+                                <img src="https://images.unsplash.com/photo-1512496015851-a1fbbfc614eb?auto=format&fit=crop&w=800&q=80" alt="Before Skincare" class="max-w-none w-[100vw] lg:w-[700px] h-full object-cover">
+                                <div class="absolute top-4 left-4 bg-charcoal-900/80 backdrop-blur text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
+                                    Before
+                                </div>
+                            </div>
+                            
+                            <!-- Slider Handle & Input -->
+                            <input type="range" min="0" max="100" value="50" class="comparison-range" id="compare-range">
+                            <div class="slider-button" id="slider-btn"><i class="fas fa-arrows-alt-h"></i></div>
+                        </div>
+
+                        <!-- Badge Overlay -->
+                        <div class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 glossy-badge px-6 py-3 rounded-full flex items-center gap-3 shadow-lg w-max z-20">
+                            <div class="w-3 h-3 bg-blush-500 rounded-full animate-ping"></div>
+                            <span class="font-extrabold text-charcoal-900 text-sm tracking-wide">Hasil 14 Hari Pemakaian</span>
+                        </div>
+                    </div>
+
+                    <!-- NEW: Result Details Card -->
+                    <div class="w-full lg:w-2/5 mt-8 lg:mt-0">
+                        <div class="glossy-card rounded-3xl p-8 border border-blush-100 shadow-xl">
+                            <h3 class="text-xl font-extrabold text-charcoal-900 mb-6">Perubahan Signifikan:</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-center gap-3">
+                                    <div class="w-6 h-6 rounded-full bg-blush-100 text-blush-500 flex items-center justify-center text-xs shrink-0"><i class="fas fa-check"></i></div>
+                                    <span class="text-charcoal-800 font-medium text-sm">Bekas jerawat kemerahan memudar</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <div class="w-6 h-6 rounded-full bg-blush-100 text-blush-500 flex items-center justify-center text-xs shrink-0"><i class="fas fa-check"></i></div>
+                                    <span class="text-charcoal-800 font-medium text-sm">Kulit terlihat lebih *glowing* natural</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <div class="w-6 h-6 rounded-full bg-blush-100 text-blush-500 flex items-center justify-center text-xs shrink-0"><i class="fas fa-check"></i></div>
+                                    <span class="text-charcoal-800 font-medium text-sm">Skin barrier membaik & lebih kuat</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <div class="w-6 h-6 rounded-full bg-blush-100 text-blush-500 flex items-center justify-center text-xs shrink-0"><i class="fas fa-check"></i></div>
+                                    <span class="text-charcoal-800 font-medium text-sm">Tekstur kulit gradakan menjadi halus</span>
+                                </li>
+                            </ul>
+                            <div class="mt-8 pt-6 border-t border-nude-200 text-center">
+                                <p class="text-xs text-charcoal-800/60">*Hasil dapat berbeda pada setiap individu.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW 6.5: UGC VIDEO REVIEW (TikTok Style) -->
+        <section class="py-24 bg-charcoal-900 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-blush-400 font-bold tracking-[0.2em] text-xs uppercase mb-4 block"><i class="fab fa-tiktok"></i> Viral on TikTok</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">Real TikTok Review</h2>
+                    <p class="text-peach-400 mt-4 font-bold text-lg drop-shadow-md">Ribuan <span class="text-white">beauty creator</span> telah membuktikan sendiri hasilnya.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Video 1 -->
+                    <div class="relative rounded-3xl overflow-hidden aspect-[9/16] max-h-[500px] mx-auto w-full max-w-[300px] shadow-2xl group cursor-pointer border border-charcoal-700">
+                        <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=400&q=80" alt="Review" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90">
+                        <!-- UI Overlays -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <div class="absolute top-4 left-4 bg-black/40 backdrop-blur px-2 py-1 rounded-md text-white text-[10px] flex items-center gap-1"><i class="fas fa-play"></i> 1.2M</div>
+                        <!-- Play Button -->
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white text-xl pl-1 play-btn-pulse group-hover:bg-blush-500 group-hover:text-white transition-colors"><i class="fas fa-play"></i></div>
+                        <!-- Info -->
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://ui-avatars.com/api/?name=Nanda+A&background=fce7f3&color=db2777" alt="User" class="w-8 h-8 rounded-full border border-white">
+                                <div><p class="text-white text-xs font-bold leading-none">@nanda.beauty</p></div>
+                            </div>
+                            <p class="text-white text-xs font-light line-clamp-2">Sumpah ini serum lokal ter-the best tahun ini! Liat deh before after aku 😭✨ #racuntiktok #up2beautylab</p>
+                        </div>
+                    </div>
+
+                    <!-- Video 2 -->
+                    <div class="relative rounded-3xl overflow-hidden aspect-[9/16] max-h-[500px] mx-auto w-full max-w-[300px] shadow-2xl group cursor-pointer border border-charcoal-700">
+                        <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=400&q=80" alt="Review" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90">
+                        <!-- UI Overlays -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <div class="absolute top-4 left-4 bg-black/40 backdrop-blur px-2 py-1 rounded-md text-white text-[10px] flex items-center gap-1"><i class="fas fa-play"></i> 850K</div>
+                        <!-- Play Button -->
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white text-xl pl-1 play-btn-pulse group-hover:bg-blush-500 group-hover:text-white transition-colors"><i class="fas fa-play"></i></div>
+                        <!-- Info -->
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://ui-avatars.com/api/?name=Sarah+S&background=ffedd5&color=ea580c" alt="User" class="w-8 h-8 rounded-full border border-white">
+                                <div><p class="text-white text-xs font-bold leading-none">@sarahskindiary</p></div>
+                            </div>
+                            <p class="text-white text-xs font-light line-clamp-2">Akhirnya nemu moist yang aman buat acne prone skin! Teksturnya gel ringan bgt 🫶 #skincareroutine</p>
+                        </div>
+                    </div>
+
+                    <!-- Video 3 -->
+                    <div class="relative rounded-3xl overflow-hidden aspect-[9/16] max-h-[500px] mx-auto w-full max-w-[300px] shadow-2xl group cursor-pointer border border-charcoal-700 hidden lg:block">
+                        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=400&q=80" alt="Review" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90">
+                        <!-- UI Overlays -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <div class="absolute top-4 left-4 bg-black/40 backdrop-blur px-2 py-1 rounded-md text-white text-[10px] flex items-center gap-1"><i class="fas fa-play"></i> 2.1M</div>
+                        <!-- Play Button -->
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white text-xl pl-1 play-btn-pulse group-hover:bg-blush-500 group-hover:text-white transition-colors"><i class="fas fa-play"></i></div>
+                        <!-- Info -->
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://ui-avatars.com/api/?name=Dina+M&background=e0e7ff&color=4f46e5" alt="User" class="w-8 h-8 rounded-full border border-white">
+                                <div><p class="text-white text-xs font-bold leading-none">@dinamakeup</p></div>
+                            </div>
+                            <p class="text-white text-xs font-light line-clamp-2">Skin prep wajib sebelum makeup pake paket bundle dari UP2 Beauty Lab. Glowing parah! ✨</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 7. TESTIMONIAL USER ================= -->
+        <section id="testimoni" class="py-24 bg-white border-t border-nude-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-blush-500 font-bold tracking-[0.2em] text-xs uppercase mb-4 block">Review Customer</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal-900 tracking-tight">Kata Mereka yang Sudah Coba</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Testi 1 -->
+                    <div class="bg-nude-50 rounded-3xl p-8 border border-nude-200 relative shadow-sm hover:shadow-card transition-shadow">
+                        <div class="text-peach-500 text-sm mb-5 flex"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="text-charcoal-800 font-medium text-sm leading-relaxed mb-6">"Sumpah serumnya ngaruh banget di aku! Bekas jerawat kemerahan memudar dalam 2 minggu. Kulit berasa lebih plumpy dan makeup jadi lebih nempel parah. Wajib repurchase!"</p>
+                        
+                        <div class="flex items-center pt-5 border-t border-nude-200">
+                            <img src="https://ui-avatars.com/api/?name=Sisca+M&background=fce7f3&color=db2777" alt="User" class="w-10 h-10 rounded-full mr-3 border border-white">
+                            <div>
+                                <h4 class="font-bold text-charcoal-900 text-sm">Sisca M.</h4>
+                                <div class="flex items-center gap-2 mt-0.5">
+                                    <span class="text-[9px] text-blush-500 font-bold uppercase tracking-widest"><i class="fas fa-check-circle"></i> Verified</span>
+                                    <span class="bg-white border border-nude-200 text-charcoal-800/60 px-1.5 py-0.5 rounded text-[8px] font-bold">Oily Skin</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testi 2 -->
+                    <div class="bg-nude-50 rounded-3xl p-8 border border-nude-200 relative shadow-sm hover:shadow-card transition-shadow md:-translate-y-4">
+                        <div class="text-peach-500 text-sm mb-5 flex"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="text-charcoal-800 font-medium text-sm leading-relaxed mb-6">"Awalnya keracunan TikTok, ternyata emang sebagus itu. Tekstur mois-nya gel ringan banget nggak bikin greasy buat oily skin. Sekarang muka jadi lebih cerah dan glowing natural."</p>
+                        
+                        <div class="flex items-center pt-5 border-t border-nude-200">
+                            <img src="https://ui-avatars.com/api/?name=Putri+A&background=e0e7ff&color=4f46e5" alt="User" class="w-10 h-10 rounded-full mr-3 border border-white">
+                            <div>
+                                <h4 class="font-bold text-charcoal-900 text-sm">Putri Andini</h4>
+                                <div class="flex items-center gap-2 mt-0.5">
+                                    <span class="text-[9px] text-blush-500 font-bold uppercase tracking-widest"><i class="fas fa-check-circle"></i> Verified</span>
+                                    <span class="bg-white border border-nude-200 text-charcoal-800/60 px-1.5 py-0.5 rounded text-[8px] font-bold">Acne Prone</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testi 3 -->
+                    <div class="bg-nude-50 rounded-3xl p-8 border border-nude-200 relative shadow-sm hover:shadow-card transition-shadow">
+                        <div class="text-peach-500 text-sm mb-5 flex"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                        <p class="text-charcoal-800 font-medium text-sm leading-relaxed mb-6">"Facial wash-nya gentle banget! Gak ada efek ketarik sama sekali abis cuci muka. Dipake rutin bareng serumnya bikin tekstur kulit gradakan jadi alus. Cinta banget!"</p>
+                        
+                        <div class="flex items-center pt-5 border-t border-nude-200">
+                            <img src="https://ui-avatars.com/api/?name=Rina+N&background=ffedd5&color=ea580c" alt="User" class="w-10 h-10 rounded-full mr-3 border border-white">
+                            <div>
+                                <h4 class="font-bold text-charcoal-900 text-sm">Rina Novita</h4>
+                                <div class="flex items-center gap-2 mt-0.5">
+                                    <span class="text-[9px] text-blush-500 font-bold uppercase tracking-widest"><i class="fas fa-check-circle"></i> Verified</span>
+                                    <span class="bg-white border border-nude-200 text-charcoal-800/60 px-1.5 py-0.5 rounded text-[8px] font-bold">Sensitive Skin</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 8. PROMO BUNDLE ================= -->
+        <section id="promo" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-gradient-to-r from-blush-100 via-peach-50 to-lavender-50 rounded-[3rem] p-8 md:p-12 border border-white shadow-[0_20px_50px_rgba(253,164,175,0.2)] relative overflow-hidden flex flex-col md:flex-row items-center gap-10">
+                    
+                    <!-- Decor -->
+                    <div class="absolute -top-20 -right-20 text-white opacity-40 text-[200px] pointer-events-none"><i class="fas fa-gift"></i></div>
+
+                    <!-- Left Image Box -->
+                    <div class="w-full md:w-5/12 relative">
+                        <div class="bg-white rounded-3xl p-4 shadow-lg border border-blush-50 relative z-10">
+                            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80" alt="Bundle Image" class="rounded-2xl object-cover aspect-square w-full">
+                        </div>
+                        <div class="absolute -top-4 -left-4 bg-charcoal-900 text-white font-extrabold text-sm px-4 py-2 rounded-xl shadow-lg transform -rotate-6 z-20">
+                            Save 30%
+                        </div>
+                    </div>
+
+                    <!-- Right Content -->
+                    <div class="w-full md:w-7/12 relative z-10 text-center md:text-left">
+                        <span class="inline-block bg-blush-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 shadow-sm animate-pulse">Limited Stock Offer</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal-900 mb-4 tracking-tight">Glow Package Bundle</h2>
+                        
+                        <div class="space-y-3 mb-8 inline-block text-left">
+                            <p class="text-charcoal-800/80 font-bold flex items-center"><i class="fas fa-check-circle text-blush-500 mr-2"></i> 1x Radiant Glow Serum</p>
+                            <p class="text-charcoal-800/80 font-bold flex items-center"><i class="fas fa-check-circle text-blush-500 mr-2"></i> 1x Gentle Facial Wash</p>
+                            <p class="text-charcoal-800/80 font-bold flex items-center"><i class="fas fa-gift text-peach-500 mr-2"></i> FREE Exclusive Beauty Pouch</p>
+                            <p class="text-charcoal-800/80 font-bold flex items-center"><i class="fas fa-gift text-peach-500 mr-2"></i> FREE Mini Sunscreen</p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center md:items-end gap-6 border-t border-charcoal-900/10 pt-6">
+                            <div class="text-center md:text-left">
+                                <p class="text-xs text-charcoal-800/50 font-bold uppercase tracking-widest line-through mb-1">Rp 250.000</p>
+                                <p class="text-3xl font-extrabold text-blush-500">Rp 175.000</p>
+                            </div>
+                            
+                            <a href="#produk" class="px-8 py-3.5 bg-charcoal-900 hover:bg-charcoal-800 text-white text-sm font-bold rounded-full transition-all shadow-md transform hover:-translate-y-1 w-full sm:w-auto text-center">
+                                Klaim Promo Ini
+                            </a>
+                        </div>
+                        
+                        <!-- Simple Fake Countdown -->
+                        <div class="mt-6 flex items-center justify-center md:justify-start gap-2 text-xs font-bold text-charcoal-800/60 bg-white/50 w-fit px-4 py-2 rounded-lg mx-auto md:mx-0 backdrop-blur-sm border border-white/60">
+                            <i class="far fa-clock text-blush-500"></i> Promo Berakhir Dalam: <span id="promo-countdown" class="text-charcoal-900 font-extrabold w-[80px]">3j : 45m : 56d</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 9. FAQ ================= -->
+        <section id="faq" class="py-20 bg-nude-50 border-y border-nude-100">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-extrabold text-charcoal-900 tracking-tight">Paling Sering Ditanyakan</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-white rounded-2xl border border-nude-200 overflow-hidden transition-colors hover:border-blush-300 shadow-sm">
+                        <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                            <span class="font-bold text-charcoal-900 text-sm">Apakah produk UP2 Beauty Lab sudah BPOM?</span>
+                            <i class="fas fa-chevron-down text-blush-500 faq-icon text-sm"></i>
+                        </button>
+                        <div class="faq-content px-6 text-charcoal-800/70 font-medium text-sm leading-relaxed">
+                            Ya, 100% semua produk kami sudah terdaftar dan lulus uji klinis BPOM, sehingga dipastikan aman tanpa merkuri atau bahan berbahaya lainnya.
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl border border-nude-200 overflow-hidden transition-colors hover:border-blush-300 shadow-sm">
+                        <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                            <span class="font-bold text-charcoal-900 text-sm">Apakah cocok untuk kulit sensitif dan berjerawat?</span>
+                            <i class="fas fa-chevron-down text-blush-500 faq-icon text-sm"></i>
+                        </button>
+                        <div class="faq-content px-6 text-charcoal-800/70 font-medium text-sm leading-relaxed">
+                            Sangat cocok. Formulasi kami bersifat *gentle*, *hypoallergenic*, dan mengandung Centella Asiatica yang justru sangat baik untuk meredakan kemerahan dan jerawat meradang pada kulit sensitif.
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl border border-nude-200 overflow-hidden transition-colors hover:border-blush-300 shadow-sm">
+                        <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                            <span class="font-bold text-charcoal-900 text-sm">Berapa lama hasil cerah / glowing akan terlihat?</span>
+                            <i class="fas fa-chevron-down text-blush-500 faq-icon text-sm"></i>
+                        </button>
+                        <div class="faq-content px-6 text-charcoal-800/70 font-medium text-sm leading-relaxed">
+                            Efek lembab dan *plumpy* bisa dirasakan sejak pemakaian pertama. Untuk hasil cerah maksimal dan noda hitam memudar, rata-rata terlihat setelah 14 - 28 hari pemakaian rutin.
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-nude-200 overflow-hidden transition-colors hover:border-blush-300 shadow-sm">
+                        <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                            <span class="font-bold text-charcoal-900 text-sm">Apakah bisa bayar di tempat (COD)?</span>
+                            <i class="fas fa-chevron-down text-blush-500 faq-icon text-sm"></i>
+                        </button>
+                        <div class="faq-content px-6 text-charcoal-800/70 font-medium text-sm leading-relaxed">
+                            Bisa! Kami melayani sistem pembayaran COD untuk pengiriman ke seluruh wilayah Indonesia melalui kurir rekanan kami (J&T, Sicepat, dll).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 10. FINAL CTA ================= -->
+        <section class="py-24 bg-white relative">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- NEW Urgency Boost -->
+                <div class="text-center mb-6 animate-pulse-soft">
+                    <span class="inline-flex items-center gap-2 bg-rosegold-50 border border-rosegold-500 text-rosegold-600 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
+                        <i class="fas fa-fire"></i> Stock Batch Ini Sisa 15 Pcs!
+                    </span>
+                </div>
+
+                <div class="bg-beauty-gradient rounded-[3rem] p-10 md:p-16 lg:p-20 text-center relative overflow-hidden shadow-2xl border border-white/60">
+                    
+                    <!-- Glass layer -->
+                    <div class="absolute inset-0 bg-white/30 backdrop-blur-sm z-0"></div>
+                    
+                    <div class="relative z-10 max-w-2xl mx-auto">
+                        <h2 class="text-3xl md:text-5xl font-extrabold text-charcoal-900 mb-6 tracking-tight leading-tight">Siap Glow Up Bersama UP2 Beauty Lab?</h2>
+                        <p class="text-charcoal-800/70 mb-10 leading-relaxed text-base font-medium max-w-lg mx-auto">Dapatkan rangkaian *skincare* favorit Anda sekarang dan rasakan sensasi kulit lebih sehat, cerah, dan percaya diri setiap hari.</p>
+                        
+                        <div class="flex flex-col sm:flex-row justify-center gap-4">
+                            <a href="#produk" class="px-10 py-4 font-bold rounded-full text-white bg-blush-500 hover:bg-blush-600 transition-all shadow-glow transform hover:-translate-y-1 text-sm flex items-center justify-center">
+                                <i class="fas fa-shopping-cart mr-2"></i> Checkout Sekarang
+                            </a>
+                            <a href="https://wa.link/i8w855" target="_blank" class="px-10 py-4 font-bold rounded-full text-charcoal-900 bg-white/80 border border-white hover:bg-white transition-all flex items-center justify-center text-sm shadow-sm backdrop-blur">
+                                <i class="fab fa-whatsapp text-blush-500 mr-2 text-lg"></i> Chat Admin
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= 11. FOOTER ================= -->
+    <footer class="bg-white pt-16 pb-8 border-t border-nude-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Top Footer -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-12 border-b border-nude-200 pb-12">
+                <!-- Brand -->
+                <div class="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left">
+                    <a href="#" class="flex items-center gap-2 mb-6 group">
+                        <div class="w-10 h-10 bg-gradient-to-tr from-blush-400 to-peach-400 text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-sm shrink-0 overflow-hidden">
+                            <img src="https://ui-avatars.com/api/?name=UP&background=FDA4AF&color=fff" alt="Logo" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex flex-col text-left">
+                            <span class="font-extrabold text-xl tracking-tight text-charcoal-900 leading-none">UP2 Beauty</span>
+                            <span class="text-[9px] font-bold text-blush-500 uppercase tracking-[0.25em] mt-0.5">Lab</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-charcoal-800/60 font-medium leading-relaxed mb-6 max-w-sm">Brand skincare lokal modern yang berkomitmen menghadirkan produk berkualitas premium, aman, dan terjangkau untuk wanita Indonesia.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-full bg-nude-50 border border-nude-200 flex items-center justify-center text-charcoal-800/60 hover:text-white hover:bg-blush-500 hover:border-blush-500 transition-colors shadow-sm"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-nude-50 border border-nude-200 flex items-center justify-center text-charcoal-800/60 hover:text-white hover:bg-blush-500 hover:border-blush-500 transition-colors shadow-sm"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-nude-50 border border-nude-200 flex items-center justify-center text-charcoal-800/60 hover:text-white hover:bg-blush-500 hover:border-blush-500 transition-colors shadow-sm"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links 1 -->
+                <div class="md:col-span-2 md:col-start-6 text-center md:text-left">
+                    <h4 class="font-extrabold text-charcoal-900 mb-5 text-sm uppercase tracking-wider">Toko Official</h4>
+                    <ul class="space-y-4 text-sm font-medium text-charcoal-800/60">
+                        <li><a href="#" class="hover:text-blush-500 transition-colors">Shopee Mall</a></li>
+                        <li><a href="#" class="hover:text-blush-500 transition-colors">TikTok Shop</a></li>
+                        <li><a href="#" class="hover:text-blush-500 transition-colors">Tokopedia</a></li>
+                        <li><a href="#" class="hover:text-blush-500 transition-colors">Lazada</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Links 2 -->
+                <div class="md:col-span-2 text-center md:text-left">
+                    <h4 class="font-extrabold text-charcoal-900 mb-5 text-sm uppercase tracking-wider">Perusahaan</h4>
+                    <ul class="space-y-4 text-sm font-medium text-charcoal-800/60">
+                        <li><a href="#" class="hover:text-blush-500 transition-colors">Tentang Kami</a></li>
+                        <li><a href="#" class="hover:text-blush-500 transition-colors">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="hover:text-blush-500 transition-colors">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="hover:text-blush-500 transition-colors">Reseller / Dropship</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Mini CTA -->
+                <div class="md:col-span-3 text-center md:text-left flex flex-col">
+                    <h4 class="font-extrabold text-charcoal-900 mb-5 text-sm uppercase tracking-wider">Customer Care</h4>
+                    <ul class="space-y-4 text-sm font-medium text-charcoal-800/60 inline-block text-left mb-6">
+                        <li class="flex items-center gap-3"><i class="fab fa-whatsapp text-blush-500 text-lg w-5 text-center"></i> <span>+62 812-3456-7890</span></li>
+                        <li class="flex items-center gap-3"><i class="fas fa-envelope text-blush-500 text-lg w-5 text-center"></i> <span>hello@up2beauty.com</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt text-blush-500 text-lg mt-0.5 w-5 text-center"></i> <span>UP2 Tower Lt.3<br>Jakarta Selatan 12110</span></li>
+                    </ul>
+
+                    <!-- NEW Footer Mini CTA -->
+                    <div class="mt-auto pt-4 border-t border-nude-100">
+                        <p class="text-xs text-charcoal-800 font-bold mb-3">Free Konsultasi Kulit via WhatsApp</p>
+                        <a href="https://wa.link/i8w855" target="_blank" class="inline-flex items-center justify-center w-full px-4 py-2.5 bg-blush-50 border border-blush-200 text-blush-600 text-xs font-bold rounded-xl transition-colors hover:bg-blush-500 hover:text-white shadow-sm group">
+                            <i class="fab fa-whatsapp mr-2 text-base group-hover:animate-pulse"></i> Chat Beauty Consultant
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Trust Banner -->
+            <div class="w-full mb-8 flex justify-center">
+                <div class="inline-flex flex-wrap justify-center gap-x-6 gap-y-3 bg-nude-50 border border-nude-200 px-6 py-3 rounded-full text-[10px] sm:text-xs text-charcoal-800 font-bold uppercase tracking-widest shadow-sm">
+                    <span class="flex items-center"><i class="fas fa-shield-alt text-lavender-500 mr-1.5"></i> BPOM Certified</span>
+                    <span class="hidden sm:inline text-nude-300">|</span> 
+                    <span class="flex items-center"><i class="fas fa-leaf text-emerald-500 mr-1.5"></i> Natural Ingredients</span>
+                    <span class="hidden sm:inline text-nude-300">|</span> 
+                    <span class="flex items-center"><i class="fas fa-heart text-blush-500 mr-1.5"></i> Cruelty Free</span>
+                </div>
+            </div>
+            
+            <!-- Bottom -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left pt-4">
+                <div class="flex flex-col items-center md:items-start gap-1">
+                    <div class="text-xs text-charcoal-800/50 font-bold" id="copyright-text">
+                        &copy; <span id="current-year"></span> UP2 WebKit by UP2 Digi-App. All rights reserved.
+                    </div>
+                    <a href="https://wa.link/i8w855" target="_blank" class="text-[9px] font-bold text-blush-500 uppercase tracking-widest mt-1 hover:text-blush-600 transition-colors">Part of UP2 Digital Ecosystem</a>
+                </div>
+                <div class="text-right">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= 12. FLOATING WHATSAPP ================= -->
+    <div class="fixed bottom-8 right-6 z-[100] flex flex-col items-end gap-2 group">
+        <!-- Tooltip -->
+        <div class="bg-charcoal-900 text-white text-[10px] font-bold px-3 py-2 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0 relative uppercase tracking-wider">
+            Chat Beauty Consultant
+            <div class="absolute -bottom-1 right-5 w-2 h-2 bg-charcoal-900 rotate-45"></div>
+        </div>
+        <!-- Button -->
+        <a href="https://wa.link/i8w855" target="_blank" class="bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-[#1EBE5D] transition-colors relative wa-float group-hover:scale-110 transform duration-300">
+            <i class="fab fa-whatsapp text-3xl relative z-10"></i>
+        </a>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            var menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Navbar Scroll Interaction
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('scrolled');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.remove('scrolled');
+                nav.classList.add('py-4');
+            }
+        });
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                if (!targetId) return;
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    const y = targetElement.getBoundingClientRect().top + window.scrollY - 80;
+                    window.scrollTo({ top: y, behavior: 'smooth' });
+                }
+                const mobileMenu = document.getElementById('mobile-menu');
+                if(mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Product Filter Logic
+        function filterProduct(category, btn) {
+            // Update Active Button Style
+            document.querySelectorAll('.product-filter-btn').forEach(el => {
+                el.classList.remove('bg-charcoal-900', 'text-white', 'shadow-md');
+                el.classList.add('bg-nude-100', 'text-charcoal-800');
+            });
+            btn.classList.remove('bg-nude-100', 'text-charcoal-800');
+            btn.classList.add('bg-charcoal-900', 'text-white', 'shadow-md');
+
+            // Filter Items
+            const items = document.querySelectorAll('.product-item');
+            items.forEach(item => {
+                const itemCategories = item.dataset.category.split(' ');
+                if (category === 'all' || itemCategories.includes(category)) {
+                    item.style.display = 'block';
+                    setTimeout(() => item.style.opacity = '1', 50);
+                } else {
+                    item.style.opacity = '0';
+                    setTimeout(() => item.style.display = 'none', 400); // Wait for transition
+                }
+            });
+        }
+
+        // Favorite Icon Toggle
+        document.querySelectorAll('.favorite-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('text-blush-500')) {
+                    icon.classList.remove('text-blush-500', 'fas');
+                    icon.classList.add('text-charcoal-800/40', 'far');
+                } else {
+                    icon.classList.remove('text-charcoal-800/40', 'far');
+                    icon.classList.add('text-blush-500', 'fas');
+                }
+                // Quick scale animation
+                icon.style.transform = 'scale(1.3)';
+                setTimeout(() => icon.style.transform = 'scale(1)', 200);
+            });
+        });
+
+        // FAQ Accordion Logic
+        const faqButtons = document.querySelectorAll('.faq-btn');
+        faqButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Close all other
+                faqButtons.forEach(otherBtn => {
+                    if (otherBtn !== btn) {
+                        otherBtn.nextElementSibling.classList.remove('open');
+                        otherBtn.querySelector('.faq-icon').classList.remove('open');
+                        otherBtn.classList.remove('text-blush-500');
+                    }
+                });
+
+                // Toggle current
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('.faq-icon');
+                
+                content.classList.toggle('open');
+                icon.classList.toggle('open');
+                
+                if (content.classList.contains('open')) {
+                    this.classList.add('text-blush-500');
+                } else {
+                    this.classList.remove('text-blush-500');
+                }
+            });
+        });
+
+        // Before & After Slider Logic
+        const slider = document.getElementById('compare-range');
+        const beforeImg = document.getElementById('before-img');
+        const sliderBtn = document.getElementById('slider-btn');
+
+        if(slider && beforeImg && sliderBtn) {
+            slider.addEventListener('input', (e) => {
+                const sliderVal = e.target.value;
+                beforeImg.style.width = `${sliderVal}%`;
+                sliderBtn.style.left = `${sliderVal}%`;
+            });
+        }
+
+        // Promo Countdown Logic
+        const countdownEl = document.getElementById('promo-countdown');
+        if (countdownEl) {
+            // Start time: 3h 45m 56s = 13556 seconds
+            const START_SECONDS = (3 * 3600) + (45 * 60) + 56;
+            let currentSeconds = START_SECONDS;
+
+            setInterval(() => {
+                currentSeconds--;
+                if (currentSeconds <= 0) {
+                    currentSeconds = START_SECONDS; // Reset to start
+                }
+
+                const h = Math.floor(currentSeconds / 3600);
+                const m = Math.floor((currentSeconds % 3600) / 60);
+                const s = currentSeconds % 60;
+
+                countdownEl.innerHTML = `${h}j : ${m}m : ${s}d`;
+            }, 1000);
+        }
+
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
